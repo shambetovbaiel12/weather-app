@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b24">
+  <title>SkyWeather — погода</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Открыть избранные города" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Боковое меню">
+      <button id="mobile-menu-close" class="mobile-menu-close" type="button" aria-label="Закрыть меню">×</button>
+      <a class="brand" href="#" aria-label="SkyWeather">
+        <span class="brand-icon">☁</span>
+        <span>sky<span class="brand-accent">weather</span></span>
+      </a>
+      <div class="side-label">МЕНЮ</div>
+      <button class="side-link active" data-view="today"><span>◷</span> Сегодня</button>
+      <button class="side-link" data-view="week"><span>▦</span> На неделю</button>
+      <div class="side-label side-label-spaced">ИЗБРАННОЕ</div>
+      <div id="favorites" class="favorites-list">
+        <button class="favorite-city" data-city="Бишкек"> <span class="favorite-dot"></span> Бишкек <span>›</span></button>
+        <button class="favorite-city" data-city="Алматы"> <span class="favorite-dot"></span> Алматы <span>›</span></button>
+        <button class="favorite-city" data-city="Лондон"> <span class="favorite-dot"></span> Лондон <span>›</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="mini-weather">
+          <div class="mini-weather-top"><span>Погода рядом</span><span>✦</span></div>
+          <div class="mini-weather-main"><span class="mini-icon">☀️</span><strong id="near-temp">--°</strong></div>
+          <div id="near-place" class="muted small">Определяем город...</div>
+        </div>
+        <div class="profile-row"><div class="profile-avatar">S</div><div><strong>SkyWeather</strong><div class="muted tiny">Ваш прогноз погоды</div></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">ПОГОДА СЕГОДНЯ</div><h1>Узнай, что <span>готовит небо.</span></h1></div>
+        <div class="top-actions">
+          <button id="unit-toggle" class="icon-button" title="Переключить единицы">°C</button>
+          <button id="theme-toggle" class="icon-button" title="Сменить тему">☾</button>
+          <button id="locate-button" class="location-button"><span>⌖</span> Моё местоположение</button>
+        </div>
+      </header>
+
+      <section class="search-row">
+        <div class="search-box"><span class="search-icon">⌕</span><input id="city-input" type="search" placeholder="Найти город..." autocomplete="off"><button id="search-button">Найти</button></div>
+        <div id="search-message" class="search-message" aria-live="polite"></div>
+      </section>
+
+      <section class="content-grid">
+        <div class="left-column">
+          <article class="hero-card">
+            <div class="hero-glow"></div>
+            <div class="hero-top"><div><div class="card-kicker">ТЕКУЩАЯ ПОГОДА</div><h2 id="city-name">Бишкек</h2><p id="date-label" class="muted">Загрузка даты...</p></div><button id="favorite-toggle" class="favorite-toggle" title="Добавить в избранное">☆</button></div>
+            <div class="hero-weather">
+              <div><div id="current-temp" class="temperature">--°</div><div id="weather-description" class="weather-description">Загружаем погоду...</div><div id="feels-like" class="muted">Ощущается как --°</div></div>
+              <div id="main-weather-icon" class="main-weather-icon">🌤️</div>
+            </div>
+            <div class="hero-footer"><span><span class="live-dot"></span> Данные обновляются онлайн</span><span id="updated-time">—</span></div>
+          </article>
+
+          <div class="section-heading"><div><div class="card-kicker">БЛИЖАЙШИЕ ЧАСЫ</div><h3>Почасовой прогноз</h3></div><span class="muted small">На сегодня</span></div>
+          <section id="hourly-list" class="hourly-card">
+            <div class="loading-state">Получаем почасовой прогноз...</div>
+          </section>
+
+          <div class="section-heading week-heading"><div><div class="card-kicker">ПЛАНИРУЙ ЗАРАНЕЕ</div><h3>Прогноз на 7 дней</h3></div><span class="muted small">Ближайшая неделя</span></div>
+          <section id="daily-list" class="daily-card">
+            <div class="loading-state">Загружаем прогноз...</div>
+          </section>
+        </div>
+
+        <div class="right-column">
+          <section class="section-heading"><div><div class="card-kicker">СЕЙЧАС</div><h3>Показатели</h3></div><span class="live-pill">● LIVE</span></section>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-top"><span>Влажность</span><span class="metric-icon">💧</span></div><strong id="humidity">--%</strong><div class="metric-note">Влажность воздуха</div><div class="metric-bar"><i id="humidity-bar"></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Ветер</span><span class="metric-icon">〰️</span></div><strong id="wind">-- <small>км/ч</small></strong><div class="metric-note" id="wind-direction">Скорость ветра</div><div class="metric-bar"><i id="wind-bar"></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Давление</span><span class="metric-icon">◉</span></div><strong id="pressure">-- <small>гПа</small></strong><div class="metric-note">Атмосферное давление</div><div class="metric-bar"><i id="pressure-bar"></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Облачность</span><span class="metric-icon">☁️</span></div><strong id="clouds">--%</strong><div class="metric-note">Облачное небо</div><div class="metric-bar"><i id="clouds-bar"></i></div></article>
+          </div>
+          <article class="sun-card">
+            <div class="sun-card-title"><div><div class="card-kicker">СОЛНЦЕ</div><h3>Световой день</h3></div><span class="sun-symbol">☀</span></div>
+            <div class="sun-times"><div><span class="sun-small">🌅 Восход</span><strong id="sunrise">--:--</strong></div><div><span class="sun-small">🌇 Закат</span><strong id="sunset">--:--</strong></div></div>
+            <div class="sun-track"><span></span></div><div class="sun-track-labels"><span>Рассвет</span><span>Закат</span></div>
+          </article>
+          <article class="tip-card"><div class="tip-icon">✦</div><div><strong>Совет на сегодня</strong><p id="weather-tip">Погода подскажет, как лучше провести день.</p></div></article>
+          <div class="footer-note">SkyWeather <span>•</span> Данные: Open-Meteo</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
